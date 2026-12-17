@@ -31,6 +31,9 @@ The following scenarios are planned for automation:
 | Homepage | Homepage loading, page title verification |
 | Products | Product visibility, product details |
 | Navigation | Navigation between application pages |
+| Shopping Cart | Add item to cart, remove item from cart, verify cart item count, verify product details in cart |
+| Checkout | Checkout navigation, customer information validation, order summary, complete purchase |
+
 
 ## Test Reports
 
