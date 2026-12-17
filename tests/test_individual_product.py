@@ -12,13 +12,13 @@ def test_individual_product(page):
     page.locator("id=login-button").click()
 
     #verify 1st items on the list - used parent and child locator to get the product name
-    parent = page.locator("//div[@class='inventory_item'][1]")
-    child1 = parent.locator("//div[@class='inventory_item_name ']")
+    parent1 = page.locator("//div[@class='inventory_item'][1]")
+    child1 = parent1.locator("//div[@class='inventory_item_name ']")
     product_name = child1.text_content()
     assert "Sauce Labs Backpack" == product_name
 
     #verify the product description of the 1st item on the list
-    child2 = parent.locator("//div[@class='inventory_item_desc']")
+    child2 = parent1.locator("//div[@class='inventory_item_desc']")
     assert "carry.allTheThings() with the sleek, streamlined Sly Pack that melds uncompromising style with unequaled laptop and tablet protection." == child2.text_content()
     
     #select 1st item on the list
@@ -30,11 +30,3 @@ def test_individual_product(page):
     assert page.locator("//div[@class='inventory_details_price']").text_content() == "$29.99"
     
     
-    '''
-    # Select a product from the inventory list
-    page.locator("data-test=add-to-cart-sauce-labs-backpack").click()
-
-    # Verify that the product is added to the cart
-    assert page.locator("data-test=shopping_cart_badge").text_content() == "1"
-
-    '''
