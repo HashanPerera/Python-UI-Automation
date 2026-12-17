@@ -1,4 +1,4 @@
-# Python Pytest Playwright Automation
+# Python-UI-Automation
 
 A web UI test automation project built using Python, Pytest, and Playwright. This repository demonstrates practical software testing and browser automation skills through automated test cases, assertions, and reusable testing components.
 
