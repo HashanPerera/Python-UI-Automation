@@ -28,3 +28,8 @@ def test_remove_item_from_cart(page):
 
     #click the remove button to remove the item from the cart
     page.locator("id=remove-sauce-labs-backpack").click()
+
+    # verify that the item is removed from the cart by checking the cart badge count
+    parent = page.locator("//a[@class='shopping_cart_link']")
+    child = parent.locator("//span[@class='shopping_cart_badge']")
+    assert child.count() == 0 and page.locator("//div[@class='cart_item']").count() == 0
