@@ -1,12 +1,14 @@
-import playwright, pytest
+#import playwright, pytest
+from playwright.sync_api import Page, expect
+from test_data.swag_labs_data import STANDARD_USER, INVALID_USER, EMPTY_USER
 
 def test_login_happy_scenario(page):
     # Navigate to the login page
     page.goto("https://www.saucedemo.com/")
     
     # Fill in credentials
-    page.locator("id=user-name").fill("standard_user")
-    page.locator("id=password").fill("secret_sauce")
+    page.locator("id=user-name").fill(STANDARD_USER["username"])
+    page.locator("id=password").fill(STANDARD_USER["password"])
 
     # Click the login button
     page.locator("id=login-button").click()
@@ -21,8 +23,8 @@ def test_login_invalid_credentials(page):
     page.goto("https://www.saucedemo.com/")
 
     # Fill in invalid login credentials
-    page.locator("id=user-name").fill("invalid_user")
-    page.locator("id=password").fill("invalid_password")
+    page.locator("id=user-name").fill(INVALID_USER["username"])
+    page.locator("id=password").fill(INVALID_USER["password"])
 
     # Click the login button
     page.locator("id=login-button").click()
@@ -37,8 +39,8 @@ def test_login_empty_credentials(page):
     page.goto("https://www.saucedemo.com/")
     
     # Fill in empty login credentials
-    page.locator("id=user-name").fill("")
-    page.locator("id=password").fill("")
+    page.locator("id=user-name").fill(EMPTY_USER["username"])
+    page.locator("id=password").fill(EMPTY_USER["password"])
 
     # Click the login button
     page.locator("id=login-button").click()

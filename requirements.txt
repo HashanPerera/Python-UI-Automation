@@ -1,0 +1,8 @@
+pytest
+pytest-playwright
+pytest-html
+
+#Anyone who clones your project can install the dependencies with:
+#pip install -r requirements.txt
+#They will also need to install the browser:
+#playwright install chromium

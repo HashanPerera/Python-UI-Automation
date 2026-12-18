@@ -1,12 +1,13 @@
 import playwright, pytest
+from test_data.swag_labs_data import STANDARD_USER
 
 def test_checkout(page):
     # Navigate to the login page
     page.goto("https://www.saucedemo.com/")
     
     # Fill in credentials
-    page.locator("id=user-name").fill("standard_user")
-    page.locator("id=password").fill("secret_sauce")
+    page.locator("id=user-name").fill(STANDARD_USER["username"])
+    page.locator("id=password").fill(STANDARD_USER["password"])
 
     # Click the login button
     page.locator("id=login-button").click()
