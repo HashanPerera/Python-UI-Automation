@@ -1,14 +1,6 @@
-import playwright
-import pytest
-#from pages.login_page import login_page
-
-""" @pytest.fixture
-def login_page(page):
-    return page.goto("https://www.saucedemo.com/") """
+import playwright, pytest
 
 def test_login_happy_scenario(page):
-    """ # login to login page
-    login_page(page) """
     # Navigate to the login page
     page.goto("https://www.saucedemo.com/")
     

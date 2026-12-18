@@ -20,8 +20,7 @@ def test_filter_items(page):
     #verify 1st items on the list with applied filter
     product_name = page.locator("id=item_2_title_link").text_content()
     assert "Sauce Labs Onesie" == product_name
-    print("Product name is: ", product_name)
 
     product_name = page.locator("id=item_5_title_link").text_content()
     assert "Sauce Labs Fleece Jacket" == product_name
-    print("Product name is: ", product_name)
+    
