@@ -1,16 +1,11 @@
 import playwright, pytest
 from test_data.swag_labs_data import STANDARD_USER
+from pages.login_page import LoginPage
 
 def test_individual_product(page):
-    # Navigate to the login page
-    page.goto("https://www.saucedemo.com/")
-    
-    # Fill in credentials
-    page.locator("id=user-name").fill(STANDARD_USER["username"])
-    page.locator("id=password").fill(STANDARD_USER["password"])
-
-    # Click the login button
-    page.locator("id=login-button").click()
+    # login with standard user credentials
+    login = LoginPage(page)
+    login.login_with_standard_user()
 
     #verify 1st items on the list - used parent and child locator to get the product name
     parent1 = page.locator("//div[@class='inventory_item'][1]")
