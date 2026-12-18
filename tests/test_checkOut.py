@@ -27,6 +27,7 @@ def test_checkout(page):
     #verify that the user is on the checkout overview page
     assert page.url.endswith("/checkout-step-two.html")
     assert page.locator("//div[@class='summary_total_label']").text_content() == "Total: $32.39"
+    print(page.locator("//div[@class='summary_total_label']").text_content())
     
     page.locator("id=finish").click()
     assert page.url.endswith("/checkout-complete.html") and page.locator("//h2[@class='complete-header']").text_content() == "Thank you for your order!"
