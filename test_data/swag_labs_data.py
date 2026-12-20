@@ -12,3 +12,9 @@ EMPTY_USER = {
     "username": "",
     "password": ""
 }
+
+CHECKOUT_INFO = {
+    "first_name": "John",
+    "last_name": "Doe",
+    "postal_code": "12345"
+}

@@ -17,5 +17,5 @@ def test_add_item_to_cart(page):
 
     # verify the cart page
     cart_page = CartPage(page)
-    page.goto(cart_page.cart_page_url)
+    cart_page.move_to_cart_page()
     assert cart_page.cart_item1_child.text_content() == cart_page.cart_item1_name

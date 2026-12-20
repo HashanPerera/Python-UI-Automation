@@ -1,33 +1,31 @@
 import playwright, pytest
-from test_data.swag_labs_data import STANDARD_USER
+from pages.login_page import LoginPage
+from pages.inventory_page import InventoryPage
+from pages.cart_page import CartPage
+from pages.checkOut_page import CheckOutPage
 
 def test_checkout(page):
-    # Navigate to the login page
-    page.goto("https://www.saucedemo.com/")
-    
-    # Fill in credentials
-    page.locator("id=user-name").fill(STANDARD_USER["username"])
-    page.locator("id=password").fill(STANDARD_USER["password"])
-
-    # Click the login button
-    page.locator("id=login-button").click()
+    # login to the application using valid credentials
+    login_page = LoginPage(page)
+    login_page.login_with_standard_user()
 
     # Add an item to the cart
-    page.locator("id=add-to-cart-sauce-labs-backpack").click()
+    inventory_page = InventoryPage(page)
+    inventory_page.add_item_to_cart_button.click()
 
     # go to the checkout page through the cart page
-    page.goto("https://www.saucedemo.com/cart.html")
-    page.locator("id=checkout").click()
+    cart_page = CartPage(page)
+    cart_page.move_to_cart_page()
+    cart_page.checkout_button.click()
 
     # Fill in checkout information
-    page.locator("id=first-name").fill("John")
-    page.locator("id=last-name").fill("Doe")
-    page.locator("id=postal-code").fill("12345")
-    page.locator("id=continue").click()
+    checkout_page = CheckOutPage(page)
+    checkout_page.filling_checkout_info()
 
     #verify that the user is on the checkout overview page
-    assert page.url.endswith("/checkout-step-two.html")
-    assert page.locator("//div[@class='summary_total_label']").text_content() == "Total: $32.39"
-    
-    page.locator("id=finish").click()
-    assert page.url.endswith("/checkout-complete.html") and page.locator("//h2[@class='complete-header']").text_content() == "Thank you for your order!"
+    assert checkout_page.page.url == checkout_page.check_out_overview_page_url
+    assert checkout_page.total_price_label.text_content() == "Total: $32.39"
+
+    checkout_page.finish_button.click()
+    assert checkout_page.checkout_complete_page_url.endswith(checkout_page.checkout_complete_page_url_end)
+    assert checkout_page.header_complete_label.text_content() == checkout_page.checkout_completed_header_text_content
