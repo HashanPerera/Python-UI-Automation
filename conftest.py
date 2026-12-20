@@ -1,5 +1,7 @@
 import pytest
 
+from pathlib import Path
+
 from pages.login_page import LoginPage
 from pages.cart_page import CartPage
 from pages.product_page import ProductPage
@@ -26,3 +28,36 @@ def checkout_page(page):
 def product_page(page):
     return ProductPage(page)
 
+
+@pytest.hookimpl(hookwrapper=True)
+def pytest_runtest_makereport(item, call):
+    outcome = yield
+    report = outcome.get_result()
+
+    # Capture screenshot when the test execution fails
+    if report.when == "call" and report.failed:
+
+        page = item.funcargs.get("page")
+
+        if page is not None:
+            screenshot_dir = Path("screenshots")
+            screenshot_dir.mkdir(exist_ok=True)
+
+            test_name = (
+                item.nodeid
+                .replace("/", "_")
+                .replace("\\", "_")
+                .replace("::", "_")
+            )
+
+            screenshot_path = screenshot_dir / f"{test_name}.png"
+
+            try:
+                page.screenshot(
+                    path=str(screenshot_path),
+                    full_page=True
+                )
+                print(f"\nScreenshot saved: {screenshot_path}")
+
+            except Exception as error:
+                print(f"\nScreenshot capture failed: {error}")
