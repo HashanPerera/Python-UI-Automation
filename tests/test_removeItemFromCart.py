@@ -1,35 +1,16 @@
-import playwright, pytest
+def test_remove_item_from_cart(login_page, inventory_page, cart_page):
+    # login to the application using valid credentials
+    login_page.login_with_standard_user()
 
-def test_remove_item_from_cart(page):
-    # Navigate to the login page
-    page.goto("https://www.saucedemo.com/")
-    
-    # Fill in credentials
-    page.locator("id=user-name").fill("standard_user")
-    page.locator("id=password").fill("secret_sauce")
-
-    # Click the login button
-    page.locator("id=login-button").click()
-
-    # Verify that the user is logged in by checking for the presence of a specific element on the inventory page
-    assert page.url == "https://www.saucedemo.com/inventory.html" and page.title() == "Swag Labs"
-    
     # Add an item to the cart
-    page.locator("id=add-to-cart-sauce-labs-backpack").click()
+    inventory_page.add_item_to_cart_button.click()
 
-    # Verify that the item is added to the cart by checking the cart badge count
-    parent = page.locator("//a[@class='shopping_cart_link']")
-    child = parent.locator("//span[@class='shopping_cart_badge']")
-    assert child.text_content() == "1"
-
-    # verify the cart page"
-    page.locator("//a[@class='shopping_cart_link']").click()
-    assert page.url.endswith("/cart.html")
+    # Verify that the item is added to the cart by checking the cart badge count and moving cart page
+    assert inventory_page.shopping_cart_badge.text_content() == "1"
+    inventory_page.shopping_cart_link.click()
 
     #click the remove button to remove the item from the cart
-    page.locator("id=remove-sauce-labs-backpack").click()
+    cart_page.Sauce_Labs_Backpack_item_remove_button.click()
 
     # verify that the item is removed from the cart by checking the cart badge count
-    parent = page.locator("//a[@class='shopping_cart_link']")
-    child = parent.locator("//span[@class='shopping_cart_badge']")
-    assert child.count() == 0 and page.locator("//div[@class='cart_item']").count() == 0
+    assert cart_page.cart_child.count() == 0 and cart_page.cart_list.count() == 0

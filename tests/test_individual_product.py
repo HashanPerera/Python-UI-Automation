@@ -1,32 +1,23 @@
-import playwright, pytest
+def test_individual_product(login_page, product_page, inventory_page):
+    # login with standard user credentials
+    login_page.login_with_standard_user()
 
-def test_individual_product(page):
-    # Navigate to the login page
-    page.goto("https://www.saucedemo.com/")
-    
-    # Fill in credentials
-    page.locator("id=user-name").fill("standard_user")
-    page.locator("id=password").fill("secret_sauce")
-
-    # Click the login button
-    page.locator("id=login-button").click()
+    # Create an instance of the InventoryPage class
+    inventory = inventory_page
+    product = product_page
 
     #verify 1st items on the list - used parent and child locator to get the product name
-    parent1 = page.locator("//div[@class='inventory_item'][1]")
-    child1 = parent1.locator("//div[@class='inventory_item_name ']")
-    product_name = child1.text_content()
-    assert "Sauce Labs Backpack" == product_name
+    product_name = inventory.inventory_item1_child.text_content()
+    assert product.product_name_text == product_name
 
     #verify the product description of the 1st item on the list
-    child2 = parent1.locator("//div[@class='inventory_item_desc']")
-    assert "carry.allTheThings() with the sleek, streamlined Sly Pack that melds uncompromising style with unequaled laptop and tablet protection." == child2.text_content()
-    
-    #select 1st item on the list
-    child1.click()
-    
+    assert product.product_desc_text == inventory.inventory_item1_desc.text_content()
+
+    #select 1st item on the list and navigate to the product details page
+    inventory.inventory_item1_child.click()
+
     #verify the product details page
-    assert page.locator("//div[@class='inventory_details_name large_size']").text_content() == "Sauce Labs Backpack"
-    assert page.locator("//div[@class='inventory_details_desc large_size']").text_content() == "carry.allTheThings() with the sleek, streamlined Sly Pack that melds uncompromising style with unequaled laptop and tablet protection."
-    assert page.locator("//div[@class='inventory_details_price']").text_content() == "$29.99"
-    
+    assert product.product_name.text_content() == product.product_name_text
+    assert product.product_desc.text_content() == product.product_desc_text
+    assert product.product_price.text_content() == product.product_price_text
     

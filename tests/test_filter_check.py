@@ -1,26 +1,15 @@
-import playwright, pytest
-
-def test_filter_items(page):
-    # Navigate to the login page
-    page.goto("https://www.saucedemo.com/")
-    
-    # Fill in credentials
-    page.locator("id=user-name").fill("standard_user")
-    page.locator("id=password").fill("secret_sauce")
-
-    # Click the login button
-    page.locator("id=login-button").click()
-
-    # Verify that the user is logged in by checking for the presence of a specific element on the inventory page
-    assert page.url == "https://www.saucedemo.com/inventory.html" and page.title() == "Swag Labs"
+def test_filter_items(login_page, inventory_page, ):
+    # login to the application using valid credentials
+    login_page.login_with_standard_user()
 
     # select the filter dropdown and choose "Price (low to high)"
-    page.locator("//select").select_option("lohi")
+    inventory_page.filter_dropdown.select_option(inventory_page.filter_option_low_to_high)
 
     #verify 1st items on the list with applied filter
-    product_name = page.locator("id=item_2_title_link").text_content()
-    assert "Sauce Labs Onesie" == product_name
+    product_name1 = inventory_page.filter_applied_price_low_product1.text_content()
+    assert inventory_page.price_low_product1 == product_name1
 
-    product_name = page.locator("id=item_5_title_link").text_content()
-    assert "Sauce Labs Fleece Jacket" == product_name
-    
+    #verify last items on the list with applied filter
+    product_name2 = inventory_page.filter_applied_price_high_product1.text_content()
+    assert inventory_page.price_high_product1 == product_name2
+
