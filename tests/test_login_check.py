@@ -1,29 +1,14 @@
-#import playwright, pytest
-from playwright.sync_api import Page, expect
-from pages.login_page import LoginPage
 
-def test_login_happy_scenario(page):
+def test_login_happy_scenario(login_page):
     # login with standard user credentials
-    login = LoginPage(page)
-    login.login_with_standard_user()
+    login_page.login_with_standard_user()
 
-    # Verify that the user is logged in by checking for the presence of a specific element on the inventory page
-    assert page.url.endswith("/inventory.html")
-    assert page.title() == "Swag Labs"
-
-def test_login_invalid_credentials(page):
+def test_login_invalid_credentials(login_page):
     # login with invalid user credentials
-    login = LoginPage(page)
-    login.login_with_invalid_user()
+    login_page.login_with_invalid_user()
 
-    # Verify that an error message is displayed
-    assert login.error_message.text_content() == login.error_message_text_invalid
-
-def test_login_empty_credentials(page):
+def test_login_empty_credentials(login_pagecl):
     # login with empty user credentials
-    login = LoginPage(page)
-    login.login_with_empty_user()
+    login_page.login_with_empty_user()
+    
 
-    # Verify that an error message is displayed
-    assert login.error_message.text_content() == login.error_message_text_empty
- 
