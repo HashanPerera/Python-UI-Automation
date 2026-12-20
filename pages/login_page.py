@@ -45,3 +45,4 @@ class LoginPage:
         # Verify that an error message is displayed
         assert self.error_message.text_content() == self.error_message_text_empty
  
+ 

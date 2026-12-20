@@ -1,16 +1,10 @@
-import playwright, pytest
-from pages.login_page import LoginPage
-from pages.inventory_page import InventoryPage
-from pages.product_page import ProductPage
-
-def test_individual_product(page):
+def test_individual_product(login_page, product_page, inventory_page):
     # login with standard user credentials
-    login = LoginPage(page)
-    login.login_with_standard_user()
+    login_page.login_with_standard_user()
 
     # Create an instance of the InventoryPage class
-    inventory = InventoryPage(page)
-    product = ProductPage(page)
+    inventory = inventory_page
+    product = product_page
 
     #verify 1st items on the list - used parent and child locator to get the product name
     product_name = inventory.inventory_item1_child.text_content()

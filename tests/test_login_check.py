@@ -11,4 +11,3 @@ def test_login_empty_credentials(login_page):
     # login with empty user credentials
     login_page.login_with_empty_user()
     
-

@@ -1,24 +1,16 @@
-import playwright, pytest
-from pages.login_page import LoginPage
-from pages.inventory_page import InventoryPage
-from pages.cart_page import CartPage
-
-def test_remove_item_from_cart(page):
+def test_remove_item_from_cart(login_page, inventory_page, cart_page):
     # login to the application using valid credentials
-    loginpage = LoginPage(page)
-    loginpage.login_with_standard_user()
+    login_page.login_with_standard_user()
 
     # Add an item to the cart
-    inventorypage = InventoryPage(page)
-    inventorypage.add_item_to_cart_button.click()
+    inventory_page.add_item_to_cart_button.click()
 
     # Verify that the item is added to the cart by checking the cart badge count and moving cart page
-    assert inventorypage.shopping_cart_badge.text_content() == "1"
-    inventorypage.shopping_cart_link.click()
+    assert inventory_page.shopping_cart_badge.text_content() == "1"
+    inventory_page.shopping_cart_link.click()
 
     #click the remove button to remove the item from the cart
-    cartpage = CartPage(page)
-    cartpage.Sauce_Labs_Backpack_item_remove_button.click()
+    cart_page.Sauce_Labs_Backpack_item_remove_button.click()
 
     # verify that the item is removed from the cart by checking the cart badge count
-    assert cartpage.cart_child.count() == 0 and cartpage.cart_list.count() == 0
+    assert cart_page.cart_child.count() == 0 and cart_page.cart_list.count() == 0

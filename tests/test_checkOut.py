@@ -1,25 +1,16 @@
-import playwright, pytest
-from pages.login_page import LoginPage
-from pages.inventory_page import InventoryPage
-from pages.cart_page import CartPage
-from pages.checkOut_page import CheckOutPage
 
-def test_checkout(page):
+def test_checkout(login_page, inventory_page, cart_page, checkout_page):
     # login to the application using valid credentials
-    login_page = LoginPage(page)
     login_page.login_with_standard_user()
 
     # Add an item to the cart
-    inventory_page = InventoryPage(page)
     inventory_page.add_item_to_cart_button.click()
 
     # go to the checkout page through the cart page
-    cart_page = CartPage(page)
     cart_page.move_to_cart_page()
     cart_page.checkout_button.click()
 
     # Fill in checkout information
-    checkout_page = CheckOutPage(page)
     checkout_page.filling_checkout_info()
 
     #verify that the user is on the checkout overview page

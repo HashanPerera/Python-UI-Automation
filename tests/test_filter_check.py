@@ -1,14 +1,8 @@
-import playwright, pytest
-from pages.login_page import LoginPage
-from pages.inventory_page import InventoryPage
-
-def test_filter_items(page):
+def test_filter_items(login_page, inventory_page, ):
     # login to the application using valid credentials
-    login_page = LoginPage(page)
     login_page.login_with_standard_user()
 
     # select the filter dropdown and choose "Price (low to high)"
-    inventory_page = InventoryPage(page)
     inventory_page.filter_dropdown.select_option(inventory_page.filter_option_low_to_high)
 
     #verify 1st items on the list with applied filter
