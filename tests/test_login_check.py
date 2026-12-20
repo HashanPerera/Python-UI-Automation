@@ -7,7 +7,7 @@ def test_login_invalid_credentials(login_page):
     # login with invalid user credentials
     login_page.login_with_invalid_user()
 
-def test_login_empty_credentials(login_pagecl):
+def test_login_empty_credentials(login_page):
     # login with empty user credentials
     login_page.login_with_empty_user()
     
