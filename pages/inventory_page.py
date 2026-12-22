@@ -3,6 +3,7 @@ class InventoryPage:
         self.page = page
         self.filter_option_low_to_high = "lohi"
         self.filter_option_high_to_low = "hilo"
+        self.filter_option_Z_to_A = "za"
         self.price_lowest = "$7.99"
         self.price_highest = "$49.99"
 

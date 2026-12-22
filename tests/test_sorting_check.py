@@ -18,3 +18,10 @@ def test_sorting_items_high_to_low(login_page, inventory_page):
     #verify 1st items on the list with applied filter
     inventory_page.sorting_high_to_low()
     
+def tes_sorting_items_Z_to_A(login_page, inventory_page):
+    #login to application with valid user
+    login_page.login_with_standard_user()
+
+    #select the filer dropdown and choose "Z to A"
+    inventory_page.filter_dropdown.select_option(inventory_page.flter_option_Z_to_A)
+
