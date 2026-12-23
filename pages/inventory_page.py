@@ -4,18 +4,26 @@ class InventoryPage:
         self.filter_option_low_to_high = "lohi"
         self.filter_option_high_to_low = "hilo"
         self.filter_option_Z_to_A = "za"
-        self.price_lowest = "$7.99"
-        self.price_highest = "$49.99"
+        self.filtered_ZtoA_1st_item_name = "Test.allTheThings() T-Shirt (Red)"
+        self.filtered_ZtoA_4th_item_name = "Sauce Labs Bolt T-Shirt"
 
         # Locators for the first inventory item, including parent and child locators
         self.inventory_item1_parent = page.locator("//div[@class='inventory_item'][1]")
         self.inventory_item1_child = self.inventory_item1_parent.locator("//div[@class='inventory_item_name ']")
         self.inventory_item1_desc = self.inventory_item1_parent.locator("//div[@class='inventory_item_desc']")
         
-        # For sorting page
+        self.inventory_item1_parent = page.locator("//div[@class='inventory_item'][]")
+        self.inventory_item1_child = self.inventory_item1_parent.locator("//div[@class='inventory_item_name ']")
+        self.inventory_item1_desc = self.inventory_item1_parent.locator("//div[@class='inventory_item_desc']")
+        
+        # For sorting page only
         self.filter_dropdown = page.locator("//select")
         self.firstItem_price = page.locator("//div[@class='inventory_item'][1]//div[@class='inventory_item_price']")
         self.lastItem_price = page.locator("//div[@class='inventory_item'][5]//div[@class='inventory_item_price']")
+        self.midItem_price_parent = page.locator("//div[@class='inventory_item'][4]")
+        self.midItem_price_child = self.midItem_price_parent.locator("//div[@class='inventory_item_price']")
+        self.midItem_name_child = self.midItem_price_parent.locator("//div[@class='inventory_item_name ']")
+        self.firstItem_name = page.locator("//div[@class='inventory_item'][1]//div[@class='inventory_item_name ']")
 
         # For add item
         self.add_item_to_cart_button = page.locator("id=add-to-cart-sauce-labs-backpack")
@@ -27,29 +35,27 @@ class InventoryPage:
             
     def sorting_high_to_low(self):
         highest_val = self.firstItem_price.inner_text()
+        mid_val = self.midItem_price_child.inner_text()
         lowest_val = self.lastItem_price.inner_text()
-        price_value = float(highest_val.replace("$", ""))
-        print(price_value)
-        print(type(price_value))
+
+        highest_price = float(highest_val.replace("$", ""))
+        mid_price = float(mid_val.replace("$", ""))
+        lowest_price = float(lowest_val.replace("$",""))
+
+        assert highest_price > mid_price and mid_price > lowest_price
 
     def sorting_low_to_high(self):
         lowest_val = self.firstItem_price.inner_text()
+        mid_val = self.midItem_price_child.inner_text()
         highest_val = self.lastItem_price.inner_text()
-        price_value = float(highest_val.replace("$", ""))
-        print(price_value)
-        print(type(price_value))
+
+        lowest_price = float(lowest_val.replace("$",""))
+        mid_price = float(mid_val.replace("$", ""))
+        highest_price = float(highest_val.replace("$", ""))
+
+        assert lowest_price < mid_price < highest_price
     
- 
-"""
-        # for select the last item
-        self.inventory_last_item_parent = page.locator("//div[@class='inventory_item_label'][6]/a")
-        self.inventory_last_item_child = self.inventory_last_item_parent.locator("//div[@class='inventory_item_name']")
-        self.lastItem_productList = self.inventory_last_item_child
-        
-        #######self.filter_applied_price_1st_product = page.locator("id=item_2_title_link")
-        #######self.filter_applied_price_last_product = page.locator("id=item_5_title_link")
+    def sorting_Z_to_A(self):
+        assert self.firstItem_name == self.filtered_ZtoA_1st_item_name 
+        assert self.midItem_name_child == self.filtered_ZtoA_4th_item_name
 
-       
-        
-
-       """ 

@@ -25,3 +25,6 @@ def tes_sorting_items_Z_to_A(login_page, inventory_page):
     #select the filer dropdown and choose "Z to A"
     inventory_page.filter_dropdown.select_option(inventory_page.flter_option_Z_to_A)
 
+    #verify 1st and 4th item's name
+    inventory_page.sorting_Z_to_A()
+
