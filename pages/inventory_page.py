@@ -20,17 +20,17 @@ class InventoryPage:
         self.filter_dropdown = page.locator("//select")
         self.firstItem_price = page.locator("//div[@class='inventory_item'][1]//div[@class='inventory_item_price']")
         self.lastItem_price = page.locator("//div[@class='inventory_item'][5]//div[@class='inventory_item_price']")
-        self.midItem_price_parent = page.locator("//div[@class='inventory_item'][4]")
-        self.midItem_price_child = self.midItem_price_parent.locator("//div[@class='inventory_item_price']")
-        self.midItem_name_child = self.midItem_price_parent.locator("//div[@class='inventory_item_name ']")
+        self.midItem_parent = page.locator("//div[@class='inventory_item'][4]")
+        self.midItem_price_child = self.midItem_parent.locator("//div[@class='inventory_item_price']")
+        self.midItem_name_child = self.midItem_parent.locator("//div[@class='inventory_item_name ']")
         self.firstItem_name = page.locator("//div[@class='inventory_item'][1]//div[@class='inventory_item_name ']")
 
         # For add item
-        self.add_item_to_cart_button = page.locator("id=add-to-cart-sauce-labs-backpack")
+        self.add_firstItem_to_cart_button = page.locator("id=add-to-cart-sauce-labs-backpack")
+        self.add_midItem_to_cart_button = self.midItem_parent.locator("//button[1]")
                 # Locators for the shopping cart link and badge
                 # uaing parent-child locator strategy to locate the shopping cart badge
-        self.shopping_cart_link = page.locator("//a[@class='shopping_cart_link']")
-        self.shopping_cart_badge = self.shopping_cart_link.locator("//span[@class='shopping_cart_badge']")
+        self.shopping_cart_badge = page.locator("//span[@class='shopping_cart_badge']")
 
             
     def sorting_high_to_low(self):
@@ -58,4 +58,6 @@ class InventoryPage:
     def sorting_Z_to_A(self):
         assert self.firstItem_name == self.filtered_ZtoA_1st_item_name 
         assert self.midItem_name_child == self.filtered_ZtoA_4th_item_name
+
+
 
