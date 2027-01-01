@@ -59,5 +59,12 @@ class InventoryPage:
         assert self.firstItem_name == self.filtered_ZtoA_1st_item_name 
         assert self.midItem_name_child == self.filtered_ZtoA_4th_item_name
 
+    def add_one_item_to_cart(self):
+        self.add_firstItem_to_cart_button.click()
+        assert self.shopping_cart_badge.text_content() == "1"
 
+    def add_multiple_item_to_cart(self):
+        self.add_firstItem_to_cart_button.click()
+        self.add_midItem_to_cart_button.click()
+        assert self.shopping_cart_badge.text_content() == "2"
 
